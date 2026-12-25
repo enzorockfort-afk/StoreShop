@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#000;--carbon:#121214;--carbon-2:#1c1d20;--carbon-3:#2a2b30;--line:#242529;--line-2:#3b3d44;--white:#fff;--mist:#c9ccd3;--steel:#8b8f99;--mint:#7df0b9;--red:#ff7070;--amber:#f3c977;--paper:#e9eaee;--holo:linear-gradient(120deg,#b8f3ff,#e2c8ff,#c8ffd9);--chrome:linear-gradient(110deg,#fff 10%,#a9adb6 45%,#f5f6f8 75%,#c4c7ce);--display:'Dela Gothic One',Impact,sans-serif;--body:'Onest',system-ui,sans-serif;--skew:-9deg;--pill:999px;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:dark}
+:root{--ink:#000;--carbon:#121214;--carbon-2:#1c1d20;--carbon-3:#302326;--line:#292326;--line-2:#493034;--white:#fff;--mist:#c9ccd3;--steel:#a0a0a5;--mint:#e20b16;--red:#ff3942;--amber:#e20b16;--paper:#e9eaee;--holo:linear-gradient(120deg,#ff3038,#b9000b,#f20d18);--chrome:linear-gradient(110deg,#ff252e 0%,#d9000b 55%,#a90008 100%);--display:'Dela Gothic One',Impact,sans-serif;--body:'Onest',system-ui,sans-serif;--skew:-9deg;--pill:999px;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:15px/1.45 var(--body);color:var(--white);background:var(--ink)}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}img{display:block;max-width:100%}svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:var(--pill);font-weight:700;border:1px solid var(--line-2)}.btn-sm{min-height:40px;padding:0 18px;font-size:14px}.btn-chrome{background:var(--chrome);color:#000;border:0}
 .ic-btn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--mist);position:relative}.ic-btn:hover{background:var(--carbon-3)}.ic-btn svg{width:20px;height:20px}
@@ -372,12 +372,34 @@ button.row:hover, a.row:hover { background: var(--carbon-2); }
 .pill.idea-skip { opacity: .6; }
 @media (max-width: 520px) { .idea-grid { grid-template-columns: repeat(2, 1fr); } .seg4 span { padding: 10px 4px; font-size: 13px; } }
 
+
+/* DROP STORE brand treatment */
+.crm-logo { gap: 11px; padding-bottom: 18px; }
+.crm-logo img { width: 46px; height: 46px; object-fit: cover; border-radius: 10px; background: #fff; }
+.crm-logo span { color: #fff; }
+.crm-logo b { background: none; color: #ed111b; -webkit-text-fill-color: #ed111b; }
+.crm-nav a[aria-current="page"] { background: rgba(224, 8, 19, .13); color: #fff; }
+.crm-nav a[aria-current="page"]::before { background: #e20b16; }
+.crm-nav .n { background: #e20b16; color: #fff; }
+.btn-chrome { background: linear-gradient(110deg,#f21a24,#b9000b); color: #fff; }
+.btn-chrome:hover { filter: brightness(1.12); }
+:focus-visible { outline-color: #ed111b; }
+.crm-search input:focus { border-color: #e20b16; }
+/* Subtle Drop Store artwork behind the CRM interface */
+.crm-body {
+  background:
+    linear-gradient(rgba(0, 0, 0, .94), rgba(0, 0, 0, .94)),
+    url("drop-store-banner.webp") center center / cover fixed no-repeat;
+}
+.crm-side { background: rgba(5, 5, 6, .94); }
+.crm-top { background: rgba(0, 0, 0, .84); }
+
 </style>
 </head>
 <body class="crm-body">
 <div class="crm" id="app">
   <aside class="crm-side" aria-label="Разделы CRM">
-    <a class="crm-logo" href="crm.html"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2034%2034%27%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%2717%27%20r%3D%2717%27%20fill%3D%27%23151515%27/%3E%3Ctext%20x%3D%2717%27%20y%3D%2721%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%27%20font-weight%3D%27900%27%20font-style%3D%27italic%27%20font-size%3D%2711%27%20fill%3D%27%23ddd%27%3EBine%3C/text%3E%3C/svg%3E" alt="" width="34" height="34"><span>Bine <b>CRM</b></span></a>
+    <a class="crm-logo" href="crm.html"><img src="drop-store-logo.webp" alt="Drop Store" width="46" height="46"><span>Bine <b>CRM</b></span></a>
     <nav class="crm-nav" id="nav">
       <a href="#orders" data-v="orders"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Заказы</span><b class="n" id="nNew"></b></a>
       <a href="#budget" data-v="budget"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></svg><span>Бюджет</span></a>
